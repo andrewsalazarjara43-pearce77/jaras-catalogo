@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>6 meses en el espacio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+  :root{
+    --void: #060714;
+    --deep: #0c0e2b;
+    --nebula-a: #3a1e6d;
+    --nebula-b: #7a2f8f;
+    --moon: #cfc8dd;
+    --moon-shadow: #8c86a8;
+    --gold: #f6d68a;
+    --rose: #e8a6c9;
+    --text: #f3eefc;
+    --text-dim: #b9b3d6;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html,body{
+    width:100%; height:100%;
+    background: var(--void);
+    overflow: hidden;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  #stage{
+    position: relative;
+    width: 100vw; height: 100vh;
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(122,47,143,0.35), transparent 45%),
+      radial-gradient(ellipse at 80% 10%, rgba(58,30,109,0.4), transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(20,15,50,0.9), var(--void) 70%),
+      var(--void);
+  }
+
+  canvas#stars{ position:absolute; inset:0; width:100%; height:100%; }
+
+  /* ---------- Nebula clouds ---------- */
+  .nebula{
+    position:absolute; border-radius:50%;
+    filter: blur(60px);
+    opacity:0.35;
+    mix-blend-mode: screen;
+    animation: drift 40s ease-in-out infinite alternate;
+  }
+  .nebula.n1{ width:520px; height:420px; top:-100px; left:-120px; background: radial-gradient(circle, var(--nebula-b), transparent 70%); }
+  .nebula.n2{ width:600px; height:500px; top:5%; right:-180px; background: radial-gradient(circle, var(--nebula-a), transparent 70%); animation-delay:-15s; }
+  .nebula.n3{ width:400px; height:400px; bottom:0; left:30%; background: radial-gradient(circle, #2a4d8f, transparent 70%); opacity:0.22; animation-delay:-25s; }
+
+  @keyframes drift{
+    from{ transform: translate(0,0) scale(1); }
+    to{ transform: translate(30px,-20px) scale(1.08); }
+  }
+
+  /* ---------- Planets ---------- */
+  .orbit-field{ position:absolute; inset:0; pointer-events:none; }
+
+  .planet{
+    position:absolute;
+    border-radius:50%;
+    box-shadow: inset -10px -10px 25px rgba(0,0,0,0.5);
+  }
+
+  .planet.ringed::after{
+    content:'';
+    position:absolute;
+    top:50%; left:50%;
+    width:220%; height:38%;
+    border:2px solid rgba(246,214,138,0.55);
+    border-radius:50%;
+    transform: translate(-50%,-50%) rotate(-18deg);
+  }
+
+  #saturn{
+    width:70px; height:70px;
+    top:14%; left:12%;
+    background: radial-gradient(circle at 35% 30%, #f2d9a8, #c99a5b 70%);
+    animation: float1 14s ease-in-out infinite;
+  }
+  #mars{
+    width:34px; height:34px;
+    top:22%; right:18%;
+    background: radial-gradient(circle at 35% 30%, #e88a5f, #9c3f26 75%);
+    animation: float2 11s ease-in-out infinite;
+  }
+  #neptune{
+    width:46px; height:46px;
+    top:8%; right:38%;
+    background: radial-gradient(circle at 35% 30%, #7fb3e0, #2c5f8f 75%);
+    animation: float3 16s ease-in-out infinite;
+  }
+  #tiny-moon{
+    width:16px; height:16px;
+    top:33%; left:42%;
+    background: radial-gradient(circle at 35% 30%, #ece7f5, #a9a2c4 75%);
+    animation: float2 9s ease-in-out infinite;
+  }
+  #jupiter{
+    width:54px; height:54px;
+    top:52%; left:6%;
+    background: radial-gradient(circle at 35% 30%, #e3c9a3, #a97a4e 75%);
+    box-shadow: inset -10px -10px 25px rgba(0,0,0,0.5), inset 0 8px 0 rgba(150,100,60,0.35), inset 0 -6px 0 rgba(150,100,60,0.25);
+    animation: float3 18s ease-in-out infinite;
+  }
+  #venus{
+    width:24px; height:24px;
+    top:6%; left:52%;
+    background: radial-gradient(circle at 35% 30%, #f6e2b8, #c98f4e 75%);
+    animation: float1 10s ease-in-out infinite;
+  }
+  #distant-blue{
+    width:12px; height:12px;
+    top:48%; right:8%;
+    background: radial-gradient(circle at 35% 30%, #a8d4f0, #3f7fa8 75%);
+    animation: float2 13s ease-in-out infinite;
+  }
+
+  @keyframes float1{ 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-18px) } }
+  @keyframes float2{ 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(14px) } }
+  @keyframes float3{ 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-10px) } }
+
+  /* ---------- Shooting stars ---------- */
+  .shooting-star{
+    position:absolute;
+    width:2px; height:2px;
+    background: white;
+    border-radius:50%;
+    opacity:0;
+    filter: drop-shadow(0 0 6px white);
+  }
+  .shooting-star::before{
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:120px; height:1px;
+    background: linear-gradient(90deg, white, transparent);
+    transform-origin: left center;
+  }
+  .shooting-star.s1{ top:15%; left:70%; animation: shoot 7s ease-in 1s infinite; }
+  .shooting-star.s2{ top:40%; left:10%; animation: shoot 9s ease-in 4s infinite; }
+  .shooting-star.s3{ top:60%; left:85%; animation: shoot 8.5s ease-in 6.5s infinite; }
+  .shooting-star.s4{ top:25%; left:35%; animation: shoot 10s ease-in 2.5s infinite; }
+  .shooting-star.s5{ top:5%; left:55%; animation: shoot 8s ease-in 5.5s infinite; }
+
+  @keyframes shoot{
+    0%{ opacity:0; transform: translate(0,0) rotate(-35deg); }
+    3%{ opacity:1; }
+    18%{ opacity:0; transform: translate(-260px, 180px) rotate(-35deg); }
+    100%{ opacity:0; }
+  }
+
+  /* ---------- Lyric text ---------- */
+  #lyrics{
+    position:absolute;
+    top:10%;
+    left:50%;
+    transform: translateX(-50%);
+    text-align:center;
+    width:min(90%, 760px);
+    z-index: 5;
+    pointer-events:none;
+  }
+  .lyric-line{
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.3rem, 3.4vw, 2.4rem);
+    color: var(--text);
+    text-shadow: 0 0 18px rgba(246,214,138,0.35), 0 0 40px rgba(122,47,143,0.4);
+    opacity:0;
+    letter-spacing: 0.5px;
+    margin: 0.35em 0;
+    animation: lyricIn 3.6s ease forwards;
+  }
+  .lyric-line.gold{ color: var(--gold); }
+
+  @keyframes lyricIn{
+    0%{ opacity:0; transform: translateY(14px) scale(0.97); filter: blur(4px); }
+    18%{ opacity:1; transform: translateY(0) scale(1); filter: blur(0); }
+    80%{ opacity:1; }
+    100%{ opacity:0; transform: translateY(-10px); filter: blur(3px); }
+  }
+
+  /* ---------- Moon surface ---------- */
+  #moon-surface{
+    position:absolute;
+    bottom:-62%;
+    left:50%;
+    transform: translateX(-50%);
+    width: 950px;
+    height: 620px;
+    border-radius:50%;
+    background: radial-gradient(circle at 50% 0%, var(--moon) 0%, var(--moon-shadow) 60%, #4d4867 100%);
+    box-shadow: 0 -30px 120px rgba(122,47,143,0.35), 0 -10px 60px rgba(0,0,0,0.6) inset;
+  }
+  #moon-surface::before, #moon-surface::after{
+    content:'';
+    position:absolute;
+    border-radius:50%;
+    background: rgba(0,0,0,0.08);
+  }
+  #moon-surface::before{ width:80px; height:40px; top:40px; left:30%; }
+  #moon-surface::after{ width:55px; height:28px; top:75px; left:60%; }
+
+  /* ---------- Couple ---------- */
+  #couple{
+    position:absolute;
+    bottom:15%;
+    left:50%;
+    transform: translateX(-50%) scale(0.72);
+    transform-origin: bottom center;
+    display:flex;
+    align-items:flex-end;
+    gap: 14px;
+    z-index: 4;
+  }
+
+  .astro{
+    position:relative;
+    width:96px;
+    animation: sway 6s ease-in-out infinite;
+  }
+  .astro.right{ animation-delay: -3s; }
+
+  @keyframes sway{
+    0%,100%{ transform: rotate(-1.2deg); }
+    50%{ transform: rotate(1.2deg); }
+  }
+
+  .helmet{
+    width:58px; height:58px;
+    border-radius:50%;
+    background: linear-gradient(160deg, #eae6f5, #b9b3d6);
+    margin: 0 auto;
+    position:relative;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.08), inset -6px -6px 12px rgba(0,0,0,0.15);
+  }
+  .visor{
+    position:absolute;
+    top:12px; left:9px;
+    width:40px; height:30px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(135deg, #2c1e55, #7a2f8f 55%, #f6d68a);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.4);
+  }
+  .astro.right .visor{ background: linear-gradient(135deg, #1e2c55, #2f6f8f 55%, #e8a6c9); }
+
+  .suit{
+    width:70px; height:78px;
+    margin: -6px auto 0;
+    background: linear-gradient(160deg, #f3eefc, #cfc8dd);
+    border-radius: 30px 30px 22px 22px;
+    position:relative;
+    box-shadow: inset -8px -6px 14px rgba(0,0,0,0.12);
+  }
+  .suit::before{ /* chest emblem */
+    content:'';
+    position:absolute;
+    top:16px; left:50%;
+    transform: translateX(-50%);
+    width:16px; height:16px;
+    border-radius:50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .astro.right .suit::before{ background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+
+  .legs{
+    width:60px; height:36px;
+    margin: -4px auto 0;
+    background: linear-gradient(160deg, #ded8ec, #a8a2c4);
+    border-radius: 0 0 18px 18px;
+  }
+
+  .arm-hold{
+    position:absolute;
+    bottom:34px;
+    width:38px; height:14px;
+    background: linear-gradient(160deg, #f3eefc, #cfc8dd);
+    border-radius: 10px;
+  }
+  .astro.left .arm-hold{ right:-16px; transform: rotate(8deg); }
+  .astro.right .arm-hold{ left:-16px; transform: rotate(-8deg); }
+
+  .floating-heart{
+    position:absolute;
+    top:-28px; left:50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: var(--rose);
+    opacity:0;
+    animation: heartFloat 5s ease-in infinite;
+    animation-delay: 2s;
+  }
+  @keyframes heartFloat{
+    0%{ opacity:0; transform: translate(-50%,0) scale(0.6); }
+    15%{ opacity:0.9; }
+    70%{ opacity:0.5; }
+    100%{ opacity:0; transform: translate(-50%,-60px) scale(1.1); }
+  }
+
+  /* ---------- Footer caption ---------- */
+  #caption{
+    position:absolute;
+    bottom: 4%;
+    left:50%;
+    transform: translateX(-50%);
+    text-align:center;
+    z-index: 6;
+    color: var(--text-dim);
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 2px;
+  }
+  #caption .names{
+    font-size: 1.15rem;
+    color: var(--text);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+  #caption .sub{
+    margin-top: 4px;
+    font-size: 0.95rem;
+    font-style: italic;
+    opacity: 0.8;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <canvas id="stars"></canvas>
+
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+
+  <div class="orbit-field">
+    <div id="saturn" class="planet ringed"></div>
+    <div id="mars" class="planet"></div>
+    <div id="neptune" class="planet"></div>
+    <div id="tiny-moon" class="planet"></div>
+    <div id="jupiter" class="planet"></div>
+    <div id="venus" class="planet"></div>
+    <div id="distant-blue" class="planet"></div>
+  </div>
+
+  <div class="shooting-star s1"></div>
+  <div class="shooting-star s2"></div>
+  <div class="shooting-star s3"></div>
+  <div class="shooting-star s4"></div>
+  <div class="shooting-star s5"></div>
+
+  <div id="lyrics">
+    <!--
+      AQUÍ VAN TUS LÍNEAS. Reemplaza el texto de cada <p class="lyric-line">
+      con la letra que quieras, en el orden que quieras. Cada línea aparece
+      y desaparece sola, una tras otra, gracias al "animation-delay" en JS
+      de más abajo. Puedes agregar o quitar líneas <p> libremente.
+    -->
+    <p class="lyric-line">[  there is a tiny dancer Watching over me ]</p>
+    <p class="lyric-line gold">[ he's singing ]</p>
+    <p class="lyric-line">[ She's a, she's a lady, and I am just a boy ]</p>
+    <p class="lyric-line gold">[ He's singing: She's a, she's a lady, and I am just a line without a hook ]</p>
+  </div>
+
+  <div id="moon-surface"></div>
+
+  <div id="couple">
+    <div class="astro left">
+      <div class="floating-heart">♥</div>
+      <div class="helmet"><div class="visor"></div></div>
+      <div class="suit"></div>
+      <div class="arm-hold"></div>
+      <div class="legs"></div>
+    </div>
+    <div class="astro right">
+      <div class="helmet"><div class="visor"></div></div>
+      <div class="suit"></div>
+      <div class="arm-hold"></div>
+      <div class="legs"></div>
+    </div>
+  </div>
+
+  <div id="caption">
+    <div class="names">Anthonela &amp; Andre</div>
+    <div class="sub">6 meses, un universo entero por delante</div>
+  </div>
+</div>
+
+<script>
+  // ---------- Starfield ----------
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let w, h, stars = [];
+
+  function resize(){
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    buildStars();
+  }
+
+  function buildStars(){
+    stars = [];
+    const count = Math.floor((w*h)/3800);
+    for(let i=0;i<count;i++){
+      stars.push({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        r: Math.random()*1.4 + 0.2,
+        baseAlpha: Math.random()*0.6 + 0.3,
+        twinkleSpeed: Math.random()*0.02 + 0.005,
+        phase: Math.random()*Math.PI*2
+      });
+    }
+  }
+
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    for(const s of stars){
+      const alpha = s.baseAlpha + Math.sin(t*s.twinkleSpeed + s.phase)*0.3;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${Math.max(0, Math.min(1, alpha))})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(draw);
+
+  // ---------- Sequence lyric lines one after another ----------
+  const lines = document.querySelectorAll('.lyric-line');
+  const gap = 3.6; // seconds each line is visible+fading (matches CSS animation duration)
+  lines.forEach((line, i) => {
+    line.style.animationDelay = (i * gap) + 's';
+    line.style.animationIterationCount = 'infinite';
+    line.style.animationDuration = (gap * lines.length) + 's, ' + gap + 's';
+  });
+
+  // Simpler, reliable looping: restart each line on its own timed cycle
+  const total = lines.length * gap;
+  lines.forEach((line, i) => {
+    line.style.animation = 'none';
+    void line.offsetWidth;
+    line.style.animation = `lyricIn ${gap}s ease infinite`;
+    line.style.animationDelay = `${i * gap}s`;
+  });
+</script>
+
+</body>
+</html>

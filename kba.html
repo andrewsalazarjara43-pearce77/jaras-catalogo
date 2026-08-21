@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARA'S | Distribuidora Eléctrica — Catálogo de Productos 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f6f7;
+    --surface:#ffffff;
+    --surface-2:#eef2f3;
+    --border:#dee5e8;
+    --text:#0f1f27;
+    --muted:#5c6c74;
+    --teal:#0d6e63;
+    --teal-2:#0fa093;
+    --blue:#1f6fb2;
+    --amber:#e2a134;
+    --navy-deep:#0a1e2c;
+    --navy-mid:#123349;
+    --radius:14px;
+    --shadow: 0 6px 20px rgba(15,31,39,0.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  ::selection{background:var(--teal-2); color:#fff;}
+
+  /* ===== Header ===== */
+  header.top{
+    background:
+      radial-gradient(circle at 12% -20%, rgba(15,163,147,0.35), transparent 45%),
+      linear-gradient(135deg,var(--navy-deep) 0%, var(--navy-mid) 55%, var(--teal) 130%);
+    position:relative; overflow:hidden;
+  }
+  header.top::after{
+    content:""; position:absolute; inset:0;
+    background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
+    pointer-events:none;
+  }
+  .top-inner{
+    max-width:1180px; margin:0 auto; position:relative; z-index:1;
+    padding:26px 24px 30px;
+  }
+  .top-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:14px;}
+  .logo-mark{
+    width:54px; height:54px; border-radius:30% 70% 65% 35%/55% 40% 60% 45%;
+    background:linear-gradient(155deg,var(--teal) 0%, var(--blue) 100%);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; box-shadow:0 4px 16px rgba(0,0,0,0.35);
+  }
+  .logo-mark svg{width:27px; height:27px;}
+  .brand-text .name{font-size:1.55rem; font-weight:700; color:#fff; letter-spacing:0.02em;}
+  .brand-text .sub{font-size:0.7rem; color:#bcd0d8; text-transform:uppercase; letter-spacing:0.16em;}
+  .top-contact{font-size:0.82rem; color:#cfdbe2; text-align:right;}
+  .top-contact .addr{font-weight:600; color:#fff;}
+  .top-contact a{color:var(--amber); text-decoration:none;}
+
+  .hero-title{margin-top:30px; max-width:640px;}
+  .hero-eyebrow{
+    display:inline-block; font-family:'JetBrains Mono', monospace; font-size:0.7rem;
+    letter-spacing:0.18em; text-transform:uppercase; color:var(--amber);
+    border:1px solid rgba(226,161,52,0.4); padding:4px 10px; border-radius:20px; margin-bottom:14px;
+  }
+  .hero-title h1{font-size:2.1rem; font-weight:700; color:#fff; margin-bottom:10px;}
+  .hero-title p{color:#c7d6dd; font-size:0.98rem; max-width:520px;}
+
+  .brand-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:22px;}
+  .brand-chip{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:0.72rem;
+    color:#e8f1f3; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16);
+    padding:6px 12px; border-radius:8px; letter-spacing:0.02em;
+  }
+
+  /* ===== Controls (sticky) ===== */
+  .controls-wrap{
+    position:sticky; top:0; z-index:30;
+    background:rgba(243,246,247,0.92); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .controls{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+  }
+  #search{
+    flex:1 1 220px; min-width:200px;
+    background:var(--surface); border:1px solid var(--border);
+    color:var(--text); padding:11px 14px; border-radius:9px;
+    font-family:'JetBrains Mono', monospace; font-size:0.85rem;
+  }
+  #search::placeholder{color:var(--muted);}
+  #search:focus{outline:2px solid var(--teal-2); outline-offset:1px;}
+
+  .pill-nav{
+    display:flex; gap:8px; overflow-x:auto; padding-bottom:2px;
+    scrollbar-width:thin; flex:2 1 auto;
+  }
+  .pill-nav::-webkit-scrollbar{height:4px;}
+  .pill-nav::-webkit-scrollbar-thumb{background:var(--border); border-radius:4px;}
+  .pill{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:0.76rem;
+    background:var(--surface); border:1px solid var(--border); color:var(--muted);
+    padding:9px 13px; border-radius:8px; cursor:pointer; white-space:nowrap;
+    text-decoration:none; display:inline-flex; align-items:center; gap:7px;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .pill-dot{width:6px; height:6px; border-radius:50%; background:var(--border); flex-shrink:0;}
+  .pill:hover{border-color:var(--teal-2); color:var(--text); background:var(--surface-2);}
+  .pill:hover .pill-dot{background:var(--teal-2);}
+
+  .result-note{
+    max-width:1180px; margin:10px auto 0; padding:0 24px 4px;
+    font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--muted);
+  }
+
+  /* ===== Sections ===== */
+  section.group{max-width:1180px; margin:0 auto; padding:52px 24px 6px;}
+  .group-head{display:flex; gap:16px; align-items:flex-start; margin-bottom:26px;}
+  .group-num{
+    font-family:'JetBrains Mono', monospace; font-weight:700; font-size:0.85rem;
+    color:var(--teal); border:1px solid var(--border); border-radius:8px;
+    padding:5px 9px; flex-shrink:0; background:var(--surface);
+  }
+  .group-head h2{font-size:1.4rem; font-weight:700; margin-bottom:6px;}
+  .group-head p{color:var(--muted); font-size:0.9rem; max-width:640px;}
+
+  .subcat{margin-bottom:30px;}
+  .subcat-head{
+    display:flex; align-items:baseline; gap:10px; margin-bottom:12px;
+    padding-left:12px; border-left:3px solid var(--teal-2);
+  }
+  .subcat-head h3{font-size:0.95rem; font-weight:600; color:var(--text);}
+  .subcat-head .count{font-family:'JetBrains Mono', monospace; font-size:0.7rem; color:var(--muted);}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(255px,1fr)); gap:12px;}
+
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    padding:15px; display:flex; flex-direction:column; gap:9px;
+    transition:transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .card:hover{border-color:var(--teal-2); transform:translateY(-2px); box-shadow:var(--shadow);}
+  .card.hidden{display:none;}
+
+  .card-top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .cod{font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:var(--blue); font-weight:700;}
+  .tag{
+    font-family:'Space Grotesk', sans-serif; font-size:0.62rem; font-weight:700;
+    color:#fff; padding:3px 8px; border-radius:20px; letter-spacing:0.03em; white-space:nowrap;
+  }
+  .desc{font-size:0.86rem; color:var(--text); line-height:1.45;}
+
+  section.group:nth-of-type(even){background:var(--surface-2); border-radius:20px;}
+
+  /* ===== Footer ===== */
+  footer{margin-top:60px; border-top:1px solid var(--border); background:var(--surface);}
+  .footer-inner{max-width:1180px; margin:0 auto; padding:44px 24px 36px;}
+  .footer-inner h2{font-size:1.2rem; margin-bottom:6px;}
+  .footer-inner > p.lede{color:var(--muted); font-size:0.88rem; margin-bottom:24px;}
+
+  .pay-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px,1fr)); gap:14px; margin-bottom:30px;}
+  .pay-card{background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius); padding:18px;}
+  .pay-card .ptitle{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .pay-card .ptitle .ico{width:20px; height:20px; border-radius:5px; display:inline-flex; align-items:center; justify-content:center; font-size:0.6rem; font-weight:700; color:#fff;}
+  .badges{display:flex; gap:8px; flex-wrap:wrap;}
+  .badge{font-size:0.72rem; font-weight:600; padding:5px 10px; border-radius:6px;}
+  .badge.yape{background:#702f8f; color:#fff;}
+  .badge.plin{background:#00a99a; color:#06231f;}
+  .badge.visa{background:#1a4baa; color:#fff;}
+  .badge.mc{background:#eb6020; color:#fff;}
+  .badge.amex{background:#1a8fd1; color:#fff;}
+  .badge.diners{background:#e5e5e5; color:#222;}
+  .pay-card .note{font-size:0.78rem; color:var(--muted); margin-top:10px;}
+
+  .contact-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center;}
+  .wa-btn{
+    background:#1faa59; color:#fff; font-weight:700; font-size:0.85rem;
+    padding:12px 18px; border-radius:9px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .addr-line{font-size:0.85rem; color:var(--muted);}
+  .addr-line b{color:var(--text);}
+  .bottom-note{margin-top:26px; font-size:0.72rem; color:var(--muted); border-top:1px solid var(--border); padding-top:16px;}
+
+  @media (max-width:560px){
+    .top-row{flex-direction:column; align-items:flex-start;}
+    .top-contact{text-align:left;}
+    .group-head{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="top-row">
+      <div class="brand">
+        <div class="logo-mark">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M58 4L21 54H44L36 96L79 40H52L58 4Z" fill="#fdfdfb"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="name">JARA'S</div>
+          <div class="sub">Distribuidora Eléctrica</div>
+        </div>
+      </div>
+      <div class="top-contact">
+        <div class="addr">Tomás Marzano 1411 · Tienda 62, C.C. "Marzano Center"</div>
+        <div>Tel / WhatsApp: <a href="https://wa.me/51989534182" target="_blank" rel="noopener">989 534 182</a></div>
+      </div>
+    </div>
+
+    <div class="hero-title">
+      <span class="hero-eyebrow">Catálogo de productos 2026</span>
+      <h1>Todo lo que necesitas para tu instalación eléctrica</h1>
+      <p>312 productos organizados por categoría: tableros, llaves térmicas, tomacorrientes, medidores, tuberías y mucho más. Consulta stock y cotización por WhatsApp.</p>
+    </div>
+
+    <div class="brand-row">
+      <span class="brand-chip">KBA Electric</span>
+      <span class="brand-chip">XACE</span>
+      <span class="brand-chip">Leviton</span>
+      <span class="brand-chip">Schneider Electric</span>
+      <span class="brand-chip">3M</span>
+      <span class="brand-chip">Bticino</span>
+      <span class="brand-chip">Indeco</span>
+    </div>
+  </div>
+</header>
+
+<div class="controls-wrap">
+  <div class="controls">
+    <input type="text" id="search" placeholder="Buscar por código o producto… ej: tablero 24 polos">
+    <nav class="pill-nav">
+<a class="pill" href="#enchufes"><span class="pill-dot"></span>Enchufes, conectores y tomacorrientes</a>
+<a class="pill" href="#tableros"><span class="pill-dot"></span>Tableros eléctricos PVC</a>
+<a class="pill" href="#llaves"><span class="pill-dot"></span>Llaves térmicas y diferenciales</a>
+<a class="pill" href="#medidores"><span class="pill-dot"></span>Medidores de luz</a>
+<a class="pill" href="#placas-cajas"><span class="pill-dot"></span>Placas y cajas</a>
+<a class="pill" href="#tuberias"><span class="pill-dot"></span>Tuberías, canaletas y prensaestopas</a>
+<a class="pill" href="#terminales"><span class="pill-dot"></span>Terminales y accesorios de cableado</a>
+<a class="pill" href="#cintas"><span class="pill-dot"></span>Cintas, protección y otros accesorios</a>
+    </nav>
+  </div>
+  <div class="result-note" id="resultNote"></div>
+</div>
+
+<main id="catalog"></main>
+
+<footer>
+  <div class="footer-inner">
+    <h2>Métodos de pago</h2>
+    <p class="lede">Aceptamos las siguientes formas de pago para tu pedido.</p>
+
+    <div class="pay-grid">
+      <div class="pay-card">
+        <div class="ptitle"><span class="ico" style="background:#702f8f;">Y</span>Yape / Plin</div>
+        <div class="badges">
+          <span class="badge yape">Yape</span>
+          <span class="badge plin">Plin</span>
+        </div>
+        <div class="note">Pago instantáneo desde tu app. Envíanos la constancia por WhatsApp para confirmar tu pedido.</div>
+      </div>
+
+      <div class="pay-card">
+        <div class="ptitle"><span class="ico" style="background:#1f6fb2;">T</span>Transferencia bancaria</div>
+        <div class="note">Cuentas disponibles en BCP y otros bancos. Solicita el número de cuenta exacto al confirmar tu pedido por WhatsApp.</div>
+      </div>
+
+      <div class="pay-card">
+        <div class="ptitle"><span class="ico" style="background:#eb6020;">C</span>Tarjetas</div>
+        <div class="badges">
+          <span class="badge visa">Visa</span>
+          <span class="badge mc">Mastercard</span>
+          <span class="badge amex">Amex</span>
+          <span class="badge diners">Diners</span>
+        </div>
+        <div class="note">Aceptamos todas las tarjetas de crédito y débito en tienda.</div>
+      </div>
+    </div>
+
+    <div class="contact-row">
+      <a class="wa-btn" href="https://wa.me/51989534182" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a>
+      <div class="addr-line">📍 <b>Tomás Marzano 1411, Tienda 62 — C.C. "Marzano Center"</b> · ☎ 989 534 182</div>
+    </div>
+
+    <div class="bottom-note">Catálogo de productos referencial, sujeto a stock. Consulta precios y disponibilidad por WhatsApp. KBA Electric — JARA'S Distribuidora Eléctrica.</div>
+  </div>
+</footer>
+
+<script>
+  const GROUPS = [{"id": "enchufes", "eyebrow": "01", "title": "Enchufes, conectores y tomacorrientes", "sub": "Enchufes industriales, tomacorrientes empotrables y adosables, y conectores de línea para todo tipo de instalación.", "subcats": [{"name": "KBA — Enchufes y conectores industriales 16A", "items": [{"brand": "KBA", "code": "KBA-026/16A", "desc": "Conector hembra industrial 16A, cuerpo de goma resistente para extensiones y uso a la intemperie."}, {"brand": "KBA", "code": "KBA-025/16A", "desc": "Conector hembra industrial 16A, cuerpo de goma resistente para extensiones y uso a la intemperie."}, {"brand": "KBA", "code": "KBA-022/16A", "desc": "Conector hembra industrial 16A con línea a tierra, para conexiones que requieren puesta a tierra."}, {"brand": "KBA", "code": "KBA 021/16A", "desc": "Enchufe macho industrial 16A con línea a tierra, para conexiones que requieren puesta a tierra."}]}, {"name": "KBA — Tomacorriente empotrable", "items": [{"brand": "KBA", "code": "KBA-034", "desc": "Tomacorriente 15 AMP con línea a tierra, disponible en blanco, marfil o naranja."}, {"brand": "KBA", "code": "KBA-032", "desc": "Tomacorriente + placa con línea a tierra, 16 AMP, acabado blanco."}, {"brand": "KBA", "code": "KBA-054", "desc": "Tomacorriente para piso, 20 AMP, acabado bronce."}, {"brand": "KBA", "code": "KBA-065", "desc": "Tomacorriente para piso con salida internet/teléfono, acabado bronce."}]}, {"name": "KBA — Tomacorriente adosable", "items": [{"brand": "KBA", "code": "KBA-0510", "desc": "Tomacorriente adosable 1 servicio, 20 AMP, modelo universal con línea a tierra, blanco."}, {"brand": "KBA", "code": "KBA-0508", "desc": "Tomacorriente adosable 1 servicio, 20 AMP, modelo universal con línea a tierra, marfil."}, {"brand": "KBA", "code": "KBA-035", "desc": "Tomacorriente adosable 2 servicios, 15 AMP, modelo universal con línea a tierra, marfil/blanco y negro."}, {"brand": "KBA", "code": "KBA-056 M", "desc": "Tomacorriente adosable 3 servicios, 25 AMP, modelo universal con línea a tierra, marfil."}, {"brand": "KBA", "code": "KBA-056 N", "desc": "Tomacorriente adosable 3 servicios, 25 AMP, modelo universal con línea a tierra, negro con naranja."}, {"brand": "KBA", "code": "KBA-067", "desc": "Tomacorriente adosable 4 servicios, 15 AMP, modelo universal con línea a tierra, marfil."}, {"brand": "KBA", "code": "KBA-056 B", "desc": "Tomacorriente adosable 3 servicios, 25 AMP, modelo universal con línea a tierra, blanco."}]}, {"name": "XACE — Tomacorriente adosable", "items": [{"brand": "XACE", "code": "XACE-056", "desc": "Tomacorriente adosable 3 servicios, 25 AMP, modelo universal con línea a tierra, marfil/negro."}, {"brand": "XACE", "code": "XACE-067", "desc": "Tomacorriente adosable 4 servicios, 16 AMP, modelo universal con línea a tierra, marfil."}]}, {"name": "Leviton — Enchufes y conectores PVC", "items": [{"brand": "Leviton", "code": "115pv", "desc": "Enchufe 2 patas, 15A 125V, cuerpo PVC."}, {"brand": "Leviton", "code": "115cv", "desc": "Conector aéreo 2 patas, 15A 125V, cuerpo PVC."}, {"brand": "Leviton", "code": "515pv", "desc": "Enchufe con línea a tierra, 15A 125V, cuerpo PVC."}, {"brand": "Leviton", "code": "515cv", "desc": "Conector aéreo con línea a tierra, 15A 125V, cuerpo PVC."}]}, {"name": "Leviton — Tomacorriente doble empotrable", "items": [{"brand": "Leviton", "code": "5835-I", "desc": "Toma doble empotrable universal con línea a tierra, marfil."}, {"brand": "Leviton", "code": "5835-W", "desc": "Toma doble empotrable universal con línea a tierra, blanco."}, {"brand": "Leviton", "code": "5262-IG", "desc": "Toma doble empotrable con tierra aislada, 15A, naranja."}, {"brand": "Leviton", "code": "5320-ICP", "desc": "Toma doble empotrable 15A con línea a tierra, blanco."}]}, {"name": "Menneques industriales IP44 (azul)", "items": [{"brand": "Menneques", "code": "1466", "desc": "Toma empotrable 16A 3P+T, 250V, azul, 9H, IP44."}, {"brand": "Menneques", "code": "1463", "desc": "Toma empotrable 16A 2P+T, 250V, azul, 6H, IP44."}, {"brand": "Menneques", "code": "1492", "desc": "Toma empotrable 32A 2P+T, 250V, azul, 6H, IP44."}, {"brand": "Menneques", "code": "1495", "desc": "Toma empotrable 32A 3P+T, 250V, azul, 9H, IP44."}, {"brand": "Menneques", "code": "27001", "desc": "Toma visible 16A 2P+T, 250V, azul, 6H, IP44, libre de halógeno."}, {"brand": "Menneques", "code": "104", "desc": "Toma visible 16A 3P+T, 250V, 9H, IP44, libre de halógeno."}, {"brand": "Menneques", "code": "27005", "desc": "Toma visible 32A 2P+T, 250V, azul, 6H, IP44, libre de halógeno."}, {"brand": "Menneques", "code": "1424", "desc": "Toma visible 32A 3P+T, 250V, azul, 9H, IP44, libre de halógeno."}, {"brand": "Menneques", "code": "3402", "desc": "Toma aérea 16A 2P+T, 250V, azul, 6H, IP44, línea Powertop Plus."}, {"brand": "Menneques", "code": "513", "desc": "Toma aérea 16A 3P+T, 250V, azul, 9H, IP44."}, {"brand": "Menneques", "code": "3414", "desc": "Toma aérea 32A 2P+T, 250V, azul, 6H, IP44, línea Powertop Plus."}, {"brand": "Menneques", "code": "525", "desc": "Toma aérea 32A 3P+T, 250V, azul, 9H, IP44."}, {"brand": "Menneques", "code": "3204", "desc": "Enchufe 16A 2P+T, 250V, azul, 6H, IP44, línea Powertop Plus."}, {"brand": "Menneques", "code": "3226", "desc": "Enchufe 32A 2P+T, 250V, azul, 6H, IP44, línea Powertop Plus."}, {"brand": "Menneques", "code": "251", "desc": "Enchufe con cable NH-80 0.45-0.75KV 4.0MM, 16A 3P+T, 250V, azul, 9H, IP44."}]}, {"name": "Menneques económicos", "items": [{"brand": "Menneques", "code": "PULPO-3", "desc": "Toma múltiple tipo pulpo, 16 AMP, 3 salidas."}, {"brand": "Menneques", "code": "ENCHUFE-2LT", "desc": "Enchufe industrial económico, 2P+T, 16 AMP."}, {"brand": "Menneques", "code": "TOMA-2LT", "desc": "Toma industrial económica, 2P+T, 16 AMP."}]}, {"name": "Bticino", "items": [{"brand": "Bticino", "code": "D-SENCIA", "desc": "Tomacorriente sapito Bticino."}]}]}, {"id": "tableros", "eyebrow": "02", "title": "Tableros eléctricos PVC", "sub": "Gabinetes empotrables y adosables para térmicos riel DIN, de 2 hasta 48 polos.", "subcats": [{"name": "KBA — Línea empotrable", "items": [{"brand": "KBA", "code": "KBA-073", "desc": "Tablero empotrable de 2 polos."}, {"brand": "KBA", "code": "KBA-011", "desc": "Tablero empotrable de 3 polos."}, {"brand": "KBA", "code": "KBA-044", "desc": "Tablero empotrable de 4 polos."}, {"brand": "KBA", "code": "KBA-047", "desc": "Tablero empotrable de 6 polos."}, {"brand": "KBA", "code": "KBA-048", "desc": "Tablero empotrable de 8 polos."}, {"brand": "KBA", "code": "KBA-012", "desc": "Tablero empotrable de 12 polos."}, {"brand": "KBA", "code": "KBA-072", "desc": "Tablero empotrable de 18 polos."}, {"brand": "KBA", "code": "KBA-071", "desc": "Tablero empotrable de 24 polos."}, {"brand": "KBA", "code": "KBA-088", "desc": "Tablero empotrable de 36 polos."}, {"brand": "KBA", "code": "Kba-91E", "desc": "Tablero empotrable de 48 polos."}]}, {"name": "KBA — Línea adosable", "items": [{"brand": "KBA", "code": "KBA-070", "desc": "Tablero adosable de 2 polos."}, {"brand": "KBA", "code": "KBA-069", "desc": "Tablero adosable de 4 polos."}, {"brand": "KBA", "code": "KBA-051", "desc": "Tablero adosable de 5 polos."}, {"brand": "KBA", "code": "KBA-057", "desc": "Tablero adosable de 6 polos."}, {"brand": "KBA", "code": "KBA-049", "desc": "Tablero adosable de 8 polos."}, {"brand": "KBA", "code": "KBA-010", "desc": "Tablero adosable de 12 polos."}, {"brand": "KBA", "code": "KBA-074", "desc": "Tablero adosable de 18 polos."}, {"brand": "KBA", "code": "KBA-071A", "desc": "Tablero adosable de 24 polos."}, {"brand": "KBA", "code": "KBA-089", "desc": "Tablero adosable de 36 polos."}, {"brand": "KBA", "code": "KBA-048", "desc": "Tablero adosable de 48 polos."}]}, {"name": "XACE — Gabinetes adosables riel DIN", "items": [{"brand": "XACE", "code": "Xace-070", "desc": "Gabinete adosado de 1 a 2 polos para térmicos riel DIN, con puerta."}, {"brand": "XACE", "code": "Xace-069", "desc": "Gabinete adosado de 1 a 4 polos para térmico riel DIN, con puerta."}, {"brand": "XACE", "code": "Xace-051", "desc": "Gabinete adosado de 2 a 5 polos para térmico riel DIN, con puerta y bornera."}, {"brand": "XACE", "code": "Xace-057", "desc": "Gabinete adosado de 2 a 6 polos para térmico riel DIN, con puerta y bornera."}, {"brand": "XACE", "code": "Xace-049", "desc": "Gabinete adosado de 2 a 8 polos para térmico riel DIN, con puerta y bornera."}, {"brand": "XACE", "code": "Xace-010", "desc": "Gabinete adosado de 2 a 12 polos para térmico riel DIN, con puerta y bornera."}, {"brand": "XACE", "code": "Xace-074", "desc": "Gabinete adosado de 2 a 18 polos para térmico riel DIN, con puerta y bornera."}, {"brand": "XACE", "code": "Xace-071", "desc": "Gabinete adosado de hasta 24 polos para térmico riel DIN, con puerta y bornera."}]}, {"name": "XACE — Tableros empotrables", "items": [{"brand": "XACE", "code": "XACE-071", "desc": "Tablero empotrable de 24 polos."}, {"brand": "XACE", "code": "XACE-072", "desc": "Tablero empotrable de 18 polos."}, {"brand": "XACE", "code": "XACE-012", "desc": "Tablero empotrable de 12 polos."}, {"brand": "XACE", "code": "XACE-048", "desc": "Tablero empotrable de 8 polos."}, {"brand": "XACE", "code": "XACE-046", "desc": "Tablero empotrable de 6 polos."}, {"brand": "XACE", "code": "XACE-050", "desc": "Tablero empotrable de 5 polos."}, {"brand": "XACE", "code": "XACE-011", "desc": "Tablero empotrable de 3 polos."}, {"brand": "XACE", "code": "XACE-073", "desc": "Tablero empotrable de 2 polos."}]}]}, {"id": "llaves", "eyebrow": "03", "title": "Llaves térmicas y diferenciales", "sub": "Interruptores termomagnéticos monofásicos y trifásicos, diferenciales y llaves de fuerza de las marcas KBA, XACE, Bticino y Schneider Electric.", "subcats": [{"name": "KBA — Llave térmica monofásica MCB 230/440 4500KA, curva C", "items": [{"brand": "KBA", "code": "KBA-110/16", "desc": "Llave térmica monofásica de 16A."}, {"brand": "KBA", "code": "KBA-110/20", "desc": "Llave térmica monofásica de 20A."}, {"brand": "KBA", "code": "KBA-110/25", "desc": "Llave térmica monofásica de 25A."}, {"brand": "KBA", "code": "KBA-110/32", "desc": "Llave térmica monofásica de 32A."}, {"brand": "KBA", "code": "KBA-110/40", "desc": "Llave térmica monofásica de 40A."}, {"brand": "KBA", "code": "KBA-110/63", "desc": "Llave térmica monofásica de 63A."}]}, {"name": "KBA — Llave térmica trifásica", "items": [{"brand": "KBA", "code": "KBA-112/20", "desc": "Llave térmica trifásica de 20A."}, {"brand": "KBA", "code": "KBA-112/32", "desc": "Llave térmica trifásica de 32A."}, {"brand": "KBA", "code": "KBA-112/40", "desc": "Llave térmica trifásica de 40A."}, {"brand": "KBA", "code": "KBA-112/63", "desc": "Llave térmica trifásica de 63A."}]}, {"name": "KBA — Llave diferencial monofásica", "items": [{"brand": "KBA", "code": "KBA-111/25", "desc": "Llave diferencial monofásica de 25A."}, {"brand": "KBA", "code": "KBA-111/32", "desc": "Llave diferencial monofásica de 32A."}, {"brand": "KBA", "code": "KBA-111/40", "desc": "Llave diferencial monofásica de 40A."}]}, {"name": "XACE — Llave térmica monofásica", "items": [{"brand": "XACE", "code": "XACE-110/16", "desc": "Llave térmica monofásica de 16A."}, {"brand": "XACE", "code": "XACE-110/20", "desc": "Llave térmica monofásica de 20A."}, {"brand": "XACE", "code": "XACE-110/25", "desc": "Llave térmica monofásica de 25A."}, {"brand": "XACE", "code": "XACE-110/32", "desc": "Llave térmica monofásica de 32A."}, {"brand": "XACE", "code": "XACE-110/40", "desc": "Llave térmica monofásica de 40A."}, {"brand": "XACE", "code": "XACE-110/63", "desc": "Llave térmica monofásica de 63A."}]}, {"name": "XACE — Llave diferencial monofásica RCCB 230/650 VAC, 6000KA, 30mA", "items": [{"brand": "XACE", "code": "XACE-111/25", "desc": "Llave diferencial monofásica de 25A."}, {"brand": "XACE", "code": "XACE-111/32", "desc": "Llave diferencial monofásica de 32A."}, {"brand": "XACE", "code": "XACE-111/40", "desc": "Llave diferencial monofásica de 40A."}]}, {"name": "Bticino — Llaves térmicas y diferenciales", "items": [{"brand": "Bticino", "code": "BT-16", "desc": "Llave térmica monofásica de 16 AMP."}, {"brand": "Bticino", "code": "BT-20", "desc": "Llave térmica monofásica de 20 AMP."}, {"brand": "Bticino", "code": "BT-25", "desc": "Llave térmica monofásica de 25 AMP."}, {"brand": "Bticino", "code": "BT-32", "desc": "Llave térmica monofásica de 32 AMP."}, {"brand": "Bticino", "code": "BT-40D", "desc": "Llave térmica monofásica de 40 AMP."}, {"brand": "Bticino", "code": "BT-25D", "desc": "Llave térmica diferencial de 25 AMP."}, {"brand": "Bticino", "code": "BT-40D", "desc": "Llave térmica diferencial de 40 AMP."}]}, {"name": "Schneider Electric — Llave de fuerza fija EZC100N", "items": [{"brand": "Schneider", "code": "EZC100N3020", "desc": "Interruptor automático fijo EZC100N, 3x20A, 220V(25KA)/380V(18KA)/440V(10KA)."}, {"brand": "Schneider", "code": "EZC100N3025", "desc": "Interruptor automático fijo EZC100N, 3x25A, 220V(25KA)/380V(18KA)/440V(10KA)."}, {"brand": "Schneider", "code": "EZC100N3030", "desc": "Interruptor automático fijo EZC100N, 3x30A, 220V(25KA)/380V(18KA)/440V(10KA)."}, {"brand": "Schneider", "code": "EZC100N3040", "desc": "Interruptor automático fijo EZC100N, 3x40A, 220V(25KA)/380V(18KA)/440V(10KA)."}, {"brand": "Schneider", "code": "EZC100N3050", "desc": "Interruptor automático fijo EZC100N, 3x50A, 220V(25KA)/380V(18KA)/440V(10KA)."}, {"brand": "Schneider", "code": "EZC100N3060", "desc": "Interruptor automático fijo EZC100N, 3x60A, 220V(25KA)/380V(18KA)/440V(10KA)."}, {"brand": "Schneider", "code": "EZC100N3080", "desc": "Interruptor automático fijo EZC100N, 3x80A, 220V(25KA)/380V(18KA)/440V(10KA)."}, {"brand": "Schneider", "code": "EZC100N3100", "desc": "Interruptor automático fijo EZC100N, 3x100A, 220V(25KA)/380V(18KA)/440V(10KA)."}]}, {"name": "Schneider Electric — Llave de fuerza fija EZC250N", "items": [{"brand": "Schneider", "code": "EZC250N3125", "desc": "Interruptor automático fijo EZC250N, 3x125A, 220V(50KA)/380V(25KA)/440V(20KA)."}, {"brand": "Schneider", "code": "EZC250N3150", "desc": "Interruptor automático fijo EZC250N, 3x150A, 220V(50KA)/380V(25KA)/440V(20KA)."}, {"brand": "Schneider", "code": "EZC250N3175", "desc": "Interruptor automático fijo EZC250N, 3x175A, 220V(50KA)/380V(25KA)/440V(20KA)."}, {"brand": "Schneider", "code": "EZC250N3200", "desc": "Interruptor automático fijo EZC250N, 3x200A, 220V(50KA)/380V(25KA)/440V(20KA)."}, {"brand": "Schneider", "code": "EZC250N3225", "desc": "Interruptor automático fijo EZC250N, 3x225A, 220V(50KA)/380V(25KA)/440V(20KA)."}, {"brand": "Schneider", "code": "EZC250N3250", "desc": "Interruptor automático fijo EZC250N, 3x250A, 220V(50KA)/380V(25KA)/440V(20KA)."}]}, {"name": "Schneider Electric — Easy9, interruptor termomagnético", "items": [{"brand": "Schneider", "code": "EZ9F56210", "desc": "Interruptor termomagnético Easy9, 2x10A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56216", "desc": "Interruptor termomagnético Easy9, 2x16A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56220", "desc": "Interruptor termomagnético Easy9, 2x20A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56225", "desc": "Interruptor termomagnético Easy9, 2x25A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56232", "desc": "Interruptor termomagnético Easy9, 2x32A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56240", "desc": "Interruptor termomagnético Easy9, 2x40A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56250", "desc": "Interruptor termomagnético Easy9, 2x50A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56263", "desc": "Interruptor termomagnético Easy9, 2x63A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56310", "desc": "Interruptor termomagnético Easy9, 3x10A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56316", "desc": "Interruptor termomagnético Easy9, 3x16A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56320", "desc": "Interruptor termomagnético Easy9, 3x20A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56325", "desc": "Interruptor termomagnético Easy9, 3x25A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56332", "desc": "Interruptor termomagnético Easy9, 3x32A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56340", "desc": "Interruptor termomagnético Easy9, 3x40A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56350", "desc": "Interruptor termomagnético Easy9, 3x50A, 10/6KA, 230/400V."}, {"brand": "Schneider", "code": "EZ9F56363", "desc": "Interruptor termomagnético Easy9, 3x63A, 10/6KA, 230/400V."}]}, {"name": "Schneider Electric — Easy9, interruptor diferencial", "items": [{"brand": "Schneider", "code": "EZ9R36225", "desc": "Interruptor diferencial Easy9, 2x25A, 30mA, tipo AC."}, {"brand": "Schneider", "code": "EZ9R36240", "desc": "Interruptor diferencial Easy9, 2x40A, 30mA, tipo AC."}, {"brand": "Schneider", "code": "EZ9R36263", "desc": "Interruptor diferencial Easy9, 2x63A, 30mA, tipo AC."}, {"brand": "Schneider", "code": "EZ9R36425", "desc": "Interruptor diferencial Easy9, 4x25A, 30mA, tipo AC."}, {"brand": "Schneider", "code": "EZ9R36440", "desc": "Interruptor diferencial Easy9, 4x40A, 30mA, tipo AC."}, {"brand": "Schneider", "code": "EZ9R36463", "desc": "Interruptor diferencial Easy9, 4x63A, 30mA, tipo AC."}]}]}, {"id": "medidores", "eyebrow": "04", "title": "Medidores de luz", "sub": "Medidores monofásicos y trifásicos, digitales y analógicos, más sus cajas portamedidor.", "subcats": [{"name": "KBA", "items": [{"brand": "KBA", "code": "KBA-109D", "desc": "Medidor monofásico digital."}, {"brand": "KBA", "code": "KBA-109A", "desc": "Medidor monofásico análogico."}, {"brand": "KBA", "code": "KBA-109R", "desc": "Medidor digital monofásico riel."}, {"brand": "KBA", "code": "KBA-109NM", "desc": "Medidor monofásico digital riel DIN ML."}, {"brand": "KBA", "code": "KBA-109SM", "desc": "Medidor monofásico digital smart riel DIN."}, {"brand": "KBA", "code": "KBA-113 D", "desc": "Medidor trifásico digital."}, {"brand": "KBA", "code": "KBA-109RT", "desc": "Medidor trifásico digital riel DIN."}, {"brand": "KBA", "code": "KBA-108", "desc": "Caja portamedidor monofásico."}, {"brand": "KBA", "code": "KBA-106", "desc": "Caja portamedidor trifásico."}, {"brand": "KBA", "code": "KBA-0315", "desc": "Caja portamedidor monofásico."}]}, {"name": "XACE", "items": [{"brand": "XACE", "code": "XACE -109A", "desc": "Medidor monofásico analógico."}, {"brand": "XACE", "code": "XACE -109D", "desc": "Medidor monofásico digital."}, {"brand": "XACE", "code": "XACE -109R2P", "desc": "Medidor monofásico digital riel DIN 2P."}]}]}, {"id": "placas-cajas", "eyebrow": "05", "title": "Placas y cajas", "sub": "Placas ciegas, cajas de pase, cajas portamedidor y accesorios de montaje.", "subcats": [{"name": "KBA — Placas ciegas", "items": [{"brand": "KBA", "code": "KBA-005", "desc": "Placa rectangular de aluzinc."}, {"brand": "KBA", "code": "KBA-006", "desc": "Placa rectangular de acero inoxidable."}, {"brand": "KBA", "code": "KBA-042", "desc": "Placa de 2 servicios, acero inoxidable."}]}, {"name": "KBA — Placas 2 servicios", "items": [{"brand": "KBA", "code": "KBA-066", "desc": "Placa hermética de PVC."}, {"brand": "KBA", "code": "KBA-043", "desc": "Placa de PVC, en blanco, marfil o naranja."}]}, {"name": "KBA — Cajas de pase", "items": [{"brand": "KBA", "code": "KBA-084", "desc": "Caja de pase 80x80x40mm (3.5\"x3.5\"x1.5\")."}, {"brand": "KBA", "code": "KBA-080", "desc": "Caja de pase 100x100x70mm (4\"x4\"x2\")."}, {"brand": "KBA", "code": "KBA-075", "desc": "Caja de pase 150x150x50mm (6\"x6\"x2\")."}, {"brand": "KBA", "code": "KBA-076", "desc": "Caja de pase 150x110x80mm (6\"x4\"x2\")."}, {"brand": "KBA", "code": "KBA-077", "desc": "Caja de pase 150x150x80mm (6\"x6\"x3\")."}, {"brand": "KBA", "code": "KBA-079", "desc": "Caja de pase 150x200x100mm (6\"x8\"x4\")."}, {"brand": "KBA", "code": "KBA-081", "desc": "Caja de pase 200x200x80mm (8\"x8\"x3\")."}, {"brand": "KBA", "code": "KBA-087", "desc": "Caja de pase 200x200x110mm (8\"x8\"x4\")."}, {"brand": "KBA", "code": "KBA-078", "desc": "Caja de pase 200x250x100mm (8\"x10\"x4\")."}, {"brand": "KBA", "code": "KBA-082", "desc": "Caja de pase 250x300x130mm (10\"x12\"x4\")."}, {"brand": "KBA", "code": "KBA-085", "desc": "Caja de pase 300x300x160mm (12\"x12\"x6\")."}, {"brand": "KBA", "code": "KBA-083", "desc": "Caja de pase 350x400x160mm (14\"x16\"x6\")."}]}, {"name": "KBA — Cajas de pase con chupón", "items": [{"brand": "KBA", "code": "KBA-080C", "desc": "Caja de pase con chupón 100x100x70mm (4\"x4\"x2\")."}, {"brand": "KBA", "code": "KBA-080C IP", "desc": "Caja de pase con chupón 100x100x70mm (4\"x4\"x2\"), IP65."}, {"brand": "KBA", "code": "KBA-076C", "desc": "Caja de pase con chupón 150x110x80mm (6\"x4\"x2\")."}, {"brand": "KBA", "code": "KBA-077C", "desc": "Caja de pase con chupón 150x150x80mm (6\"x6\"x3\")."}, {"brand": "KBA", "code": "KBA-079C", "desc": "Caja de pase con chupón 150x200x100mm (6\"x8\"x4\")."}, {"brand": "KBA", "code": "KBA-081C", "desc": "Caja de pase con chupón 200x200x80mm (8\"x8\"x3\")."}]}, {"name": "KBA — Caja de pase empotrable", "items": [{"brand": "KBA", "code": "KBA-080E", "desc": "Caja de pase empotrable con tapa, 100x100x55mm (4\"x4\"x2\")."}, {"brand": "KBA", "code": "KBA-077E", "desc": "Caja de pase empotrable con tapa, 150x150x60mm (6\"x6\"x2\")."}, {"brand": "KBA", "code": "KBA-088E", "desc": "Caja de pase empotrable con tapa, 200x200x60mm (8\"x8\"x2\")."}]}, {"name": "KBA — Modulares", "items": [{"brand": "KBA", "code": "KBA-013", "desc": "Modular 2 x 4 con marco."}, {"brand": "KBA", "code": "KBA-014B", "desc": "Modular 2 x 4 sin marco."}]}, {"name": "XACE — Caja de pase", "items": [{"brand": "XACE", "code": "XACE-080", "desc": "Caja de pase 100x100x70mm (4\"x4\"x2\")."}, {"brand": "XACE", "code": "XACE-077", "desc": "Caja de pase 150x150x80mm (6\"x6\"x3\")."}, {"brand": "XACE", "code": "XACE-081", "desc": "Caja de pase 200x200x80mm (8\"x8\"x3\")."}, {"brand": "XACE", "code": "XACE-078", "desc": "Caja de pase 200x250x100mm (8\"x10\"x4\")."}]}, {"name": "XACE — Cajas octogonales y tapas", "items": [{"brand": "XACE", "code": "XACE-024E", "desc": "Caja rectangular 2 x 4."}, {"brand": "XACE", "code": "XACE-058E", "desc": "Caja octogonal."}, {"brand": "XACE", "code": "XACE-009", "desc": "Caja spotlight."}, {"brand": "XACE", "code": "XACE-004", "desc": "Placa/tapa ciega rectangular de PVC."}, {"brand": "XACE", "code": "XACE-008", "desc": "Placa/tapa ciega circular de PVC."}]}, {"name": "XACE — Cajas portamedidor", "items": [{"brand": "XACE", "code": "XACE -108", "desc": "Caja portamedidor monofásico, tamaño grande."}, {"brand": "XACE", "code": "XACE -107", "desc": "Caja portamedidor monofásico, 27 x 18.5cm."}]}, {"name": "Leviton — Placas e interruptores", "items": [{"brand": "Leviton", "code": "80401-NW", "desc": "Placa simple de nylon, blanco."}, {"brand": "Leviton", "code": "84401-40", "desc": "Placa simple de nylon, marfil."}, {"brand": "Leviton", "code": "80703-ORG", "desc": "Placa simple de nylon, naranja."}, {"brand": "Leviton", "code": "84003", "desc": "Placa doble de acero."}, {"brand": "Leviton", "code": "5601-2W", "desc": "Interruptor simple, 15A 227V."}, {"brand": "Leviton", "code": "5634-W", "desc": "Interruptor doble, 15A-277V."}, {"brand": "Leviton", "code": "1755-W", "desc": "Interruptor triple, 15A-120V."}, {"brand": "Leviton", "code": "WM1D-SGY", "desc": "Placa hermética de aluminio, multiuso."}, {"brand": "Leviton", "code": "WM1H-GY", "desc": "Placa simple hermética decora, aluminio."}]}]}, {"id": "tuberias", "eyebrow": "06", "title": "Tuberías, canaletas y prensaestopas", "sub": "Tubo corrugado, canaletas PVC (adhesivas, de piso y ranuradas), sus accesorios y prensaestopas.", "subcats": [{"name": "KBA — Tubo corrugado PVC", "items": [{"brand": "KBA", "code": "KBA-T1/4", "desc": "Tubo corrugado PVC 1/4\", rollo de 100 mts."}, {"brand": "KBA", "code": "KBA-T3/8", "desc": "Tubo corrugado PVC 3/8\", rollo de 100 mts."}, {"brand": "KBA", "code": "KBA-T1/2", "desc": "Tubo corrugado PVC 1/2\", rollo de 100 mts."}, {"brand": "KBA", "code": "KBA-T3/4", "desc": "Tubo corrugado PVC 3/4\", rollo de 100 mts."}, {"brand": "KBA", "code": "KBA-T1\"", "desc": "Tubo corrugado PVC 1\", rollo de 50 mts."}, {"brand": "KBA", "code": "KBA-T1 1/4", "desc": "Tubo corrugado PVC 1 1/4\", rollo de 50 mts."}, {"brand": "KBA", "code": "KBA-T1 1/2", "desc": "Tubo corrugado PVC 1 1/2\", rollo de 50 mts."}, {"brand": "KBA", "code": "KBA-T2\"", "desc": "Tubo corrugado PVC 2\", rollo de 50 mts."}, {"brand": "KBA", "code": "KBA-T2 1/2\"", "desc": "Tubo corrugado PVC 2 1/2\", rollo de 30 mts."}]}, {"name": "KBA — Prensaestopas", "items": [{"brand": "KBA", "code": "KBA-PS T3/8", "desc": "Prensaestopa 3/8\"."}, {"brand": "KBA", "code": "KBA-PS T1/2", "desc": "Prensaestopa 1/2\"."}, {"brand": "KBA", "code": "KBA-PS T3/4", "desc": "Prensaestopa 3/4\"."}, {"brand": "KBA", "code": "KBA-PS T1\"", "desc": "Prensaestopa 1\"."}, {"brand": "KBA", "code": "KBA-PS T1 1/4", "desc": "Prensaestopa 1 1/4\"."}, {"brand": "KBA", "code": "KBA-PS T1 1/2", "desc": "Prensaestopa 1 1/2\"."}, {"brand": "KBA", "code": "KBA-PS T 2", "desc": "Prensaestopa 2\"."}]}, {"name": "Canaletas PVC con adhesivo", "items": [{"brand": "Generic", "code": "CAN15X10", "desc": "Canaleta PVC con adhesivo, 15x10x2000mm."}, {"brand": "Generic", "code": "CAN20X10", "desc": "Canaleta PVC con adhesivo, 20x10x2000mm."}, {"brand": "Generic", "code": "CAN24X14", "desc": "Canaleta PVC con adhesivo, 24x14x2000mm."}, {"brand": "Generic", "code": "CAN39X19", "desc": "Canaleta PVC con adhesivo, 39x19x2000mm."}, {"brand": "Generic", "code": "CAN50X25", "desc": "Canaleta PVC con adhesivo, 50x25x2000mm."}, {"brand": "Generic", "code": "CAN75X100", "desc": "Canaleta PVC con adhesivo, 100x75x2000mm."}, {"brand": "Generic", "code": "CAN25X25", "desc": "Canaleta PVC con adhesivo, 25x25x200mm."}]}, {"name": "Canaletas de piso PVC", "items": [{"brand": "Generic", "code": "CAN50X15", "desc": "Canaleta de piso PVC, 50x15x2000mm."}, {"brand": "Generic", "code": "CAN70X20", "desc": "Canaleta de piso PVC, 70x20x2000mm."}, {"brand": "Generic", "code": "CAN 35X10", "desc": "Canaleta de piso PVC, 35x10x200mm."}]}, {"name": "Canaletas ranuradas PVC", "items": [{"brand": "Generic", "code": "CAN25X24", "desc": "Canaleta ranurada PVC, 25x24x2000mm."}, {"brand": "Generic", "code": "CAN40X40", "desc": "Canaleta ranurada PVC, 40x40x2000mm."}]}, {"name": "Canaletas PVC azules", "items": [{"brand": "Generic", "code": "10x10", "desc": "Canaleta PVC azul con adhesivo, 10x10mm."}, {"brand": "Generic", "code": "24x14", "desc": "Canaleta PVC azul con adhesivo, 24x14mm."}, {"brand": "Generic", "code": "39x19", "desc": "Canaleta PVC azul con adhesivo, 39x19mm."}, {"brand": "Generic", "code": "59x22", "desc": "Canaleta PVC azul con adhesivo, 59x22mm."}, {"brand": "Generic", "code": "60x40", "desc": "Canaleta PVC azul con adhesivo, 60x40mm."}]}, {"name": "Accesorios de canaletas", "items": [{"brand": "Generic", "code": "10X15", "desc": "Accesorios para canaleta PVC 10x15 (ángulo interno, unión, ángulo externo, ángulo plano, derivación en T y tapa final)."}, {"brand": "Generic", "code": "10X20", "desc": "Accesorios para canaleta PVC 10x20 (ángulo interno, unión, ángulo externo, ángulo plano, derivación en T y tapa final)."}, {"brand": "Generic", "code": "14X24", "desc": "Accesorios para canaleta PVC 14x24 (ángulo interno, unión, ángulo externo, ángulo plano, derivación en T y tapa final)."}, {"brand": "Generic", "code": "19X39", "desc": "Accesorios para canaleta PVC 19x39 (ángulo interno, unión, ángulo externo, ángulo plano, derivación en T y tapa final)."}]}]}, {"id": "terminales", "eyebrow": "07", "title": "Terminales y accesorios de cableado", "sub": "Terminales de crimpar, espirales protectoras, cintillos, borneras y cable Indeco.", "subcats": [{"name": "Terminales", "items": [{"brand": "Generic", "code": "OT-3/16", "desc": "Terminal ojal amarillo 3/16'', 12-10 AWG, 5.3mm."}, {"brand": "Generic", "code": "OT-3/16", "desc": "Terminal ojal azul 3/16'', 16-14 AWG."}, {"brand": "Generic", "code": "OT-5/32X", "desc": "Terminal ojal rojo 3/16'' X/RV, RV 1.25-4SY."}, {"brand": "Generic", "code": "HT-3/16", "desc": "Terminal boquilla amarilla 3/16'', 5.3, 12-10 AWG."}, {"brand": "Generic", "code": "HT-5/32", "desc": "Terminal boquilla azul 5/32'', 16-14 AWG, 4.3mm."}, {"brand": "Generic", "code": "HT-5/32X", "desc": "Terminal boquilla roja 5/32'', 22-16 VF1.25-4YS."}, {"brand": "Generic", "code": "MT-10", "desc": "Terminal manguito negro, 10 AWG."}, {"brand": "Generic", "code": "MT-12", "desc": "Terminal manguito gris, 12 AWG."}, {"brand": "Generic", "code": "MT-14", "desc": "Terminal manguito azul, 14 AWG."}, {"brand": "Generic", "code": "MT-16", "desc": "Terminal manguito rojo, 16 AWG."}, {"brand": "Generic", "code": "PT-16/14", "desc": "Terminal PIM azul, 14 AWG."}, {"brand": "Generic", "code": "PT-12/10", "desc": "Terminal PIM amarillo, 10 AWG."}, {"brand": "Generic", "code": "PT-1-25", "desc": "Terminal PIM rojo, 16 AWG."}]}, {"name": "Espirales protectoras de cable", "items": [{"brand": "Generic", "code": "HT-6", "desc": "Espiral protector de cable blanco/negro, HT-6."}, {"brand": "Generic", "code": "HT-8", "desc": "Espiral protector de cable blanco/negro, HT-8."}, {"brand": "Generic", "code": "HT-10", "desc": "Espiral protector de cable blanco/negro, HT-10."}, {"brand": "Generic", "code": "HT-12", "desc": "Espiral protector de cable blanco/negro, HT-12/KS-12."}, {"brand": "Generic", "code": "HT-15", "desc": "Espiral protector de cable blanco/negro, HT-16/KS-15."}, {"brand": "Generic", "code": "HT-20", "desc": "Espiral protector de cable blanco/negro, HT-20/KS-19."}]}, {"name": "Cintillos", "items": [{"brand": "Generic", "code": "HT-10B", "desc": "Cintillo blanco 100x2.5mm."}, {"brand": "Generic", "code": "HT-15B", "desc": "Cintillo blanco 150x3.6mm."}, {"brand": "Generic", "code": "HT-20B", "desc": "Cintillo blanco 200x3.6mm."}, {"brand": "Generic", "code": "HT-25B", "desc": "Cintillo blanco 250x4.8mm."}, {"brand": "Generic", "code": "HT-30B", "desc": "Cintillo blanco 300x3.6mm."}, {"brand": "Generic", "code": "HT-35B", "desc": "Cintillo blanco 350x4.8mm."}, {"brand": "Generic", "code": "HT-40B", "desc": "Cintillo blanco 400x4.8mm."}, {"brand": "Generic", "code": "NT-10N", "desc": "Cintillo negro 100x2.5mm."}, {"brand": "Generic", "code": "NT-15N", "desc": "Cintillo negro 150x3.6mm."}, {"brand": "Generic", "code": "NT-20N", "desc": "Cintillo negro 200x3.6mm."}, {"brand": "Generic", "code": "NT-25N", "desc": "Cintillo negro 250x4.8mm."}, {"brand": "Generic", "code": "NT-30N", "desc": "Cintillo negro 300x3.6mm."}, {"brand": "Generic", "code": "NT-43N", "desc": "Cintillo negro 400x4.8mm."}, {"brand": "Generic", "code": "PC-25", "desc": "Porta cintillo, 25x25mm."}]}, {"name": "Borneras", "items": [{"brand": "Generic", "code": "BP-6", "desc": "Bornera de PVC, 6mm."}, {"brand": "Generic", "code": "BP-10", "desc": "Bornera de PVC, 10mm."}, {"brand": "Generic", "code": "BP-16", "desc": "Bornera de PVC, 16mm."}, {"brand": "Generic", "code": "BP-20", "desc": "Bornera de PVC, 20mm."}, {"brand": "Generic", "code": "BP-30", "desc": "Bornera de PVC, 30mm."}]}, {"name": "Cable Indeco", "items": [{"brand": "Indeco", "code": "CTHW-14", "desc": "Cable TW-14, cable por metro, 2.5mm."}, {"brand": "Indeco", "code": "Cthw-12", "desc": "Cable TW-12, cable por metro, 4mm."}, {"brand": "Indeco", "code": "CTHW-10", "desc": "Cable TW-10, cable por metro, calibre #10."}, {"brand": "Indeco", "code": "CTHW-16", "desc": "Cable TW-16, cable mellizo por metro."}]}]}, {"id": "cintas", "eyebrow": "08", "title": "Cintas, protección y otros accesorios", "sub": "Stretch film y cinta aislante 3M, supresores de pico, lámparas de emergencia y accesorios varios.", "subcats": [{"name": "3M — Stretch film", "items": [{"brand": "3M", "code": "STRETCH-20", "desc": "Stretch film, medida 20\"."}, {"brand": "3M", "code": "STRETCH-18", "desc": "Stretch film, medida 18\"."}, {"brand": "3M", "code": "STRETCH-15", "desc": "Stretch film, medida 15\"."}, {"brand": "3M", "code": "STRETCH-12", "desc": "Stretch film, medida 12\"."}, {"brand": "3M", "code": "STRETCH-9", "desc": "Stretch film, medida 9\"."}, {"brand": "3M", "code": "STRETCH-6", "desc": "Stretch film, medida 6\"."}]}, {"name": "3M — Cinta aislante Temflex", "items": [{"brand": "3M", "code": "3M-155", "desc": "Cinta aislante negra 3M Temflex, 18.3 mts, uso general."}, {"brand": "3M", "code": "3M-165", "desc": "Cinta aislante negra 3M Temflex, 18.3 mts, uso multiuso."}]}, {"name": "Cintas y otros", "items": [{"brand": "Generic", "code": "3M-V", "desc": "Cinta vulcanizada Scotch, 19mm x 9.15m x 0.76mm."}, {"brand": "Generic", "code": "CV-INDECO", "desc": "Cinta vulcanizada Indeco."}, {"brand": "Generic", "code": "SUPER-33", "desc": "Cinta eléctrica de PVC, Scotch 3M."}, {"brand": "Generic", "code": "CC", "desc": "Cinta aislante de colores."}, {"brand": "Generic", "code": "C-20M", "desc": "Cinta doble contacto transparente, 20m."}, {"brand": "Generic", "code": "C-30M", "desc": "Cinta doble contacto transparente, 30m."}, {"brand": "Generic", "code": "C-E", "desc": "Cinta de embalaje."}, {"brand": "Generic", "code": "S-F", "desc": "Socket plafón."}, {"brand": "Generic", "code": "T-R", "desc": "Tapa de reserva PVC, blanco."}, {"brand": "Generic", "code": "OP", "desc": "Adaptador simple opalux, blanco."}, {"brand": "Generic", "code": "OP", "desc": "Adaptador opalux, negro."}, {"brand": "Generic", "code": "E-2P", "desc": "Enchufe simple reversible."}]}, {"name": "Supresores de pico y emergencia", "items": [{"brand": "Generic", "code": "FORZA-6", "desc": "Supresor de picos, 6 salidas, cable de 3 mts."}, {"brand": "Generic", "code": "EXT-5", "desc": "Extensión de 5 mts, 3 salidas."}, {"brand": "Generic", "code": "T-D", "desc": "Taimer digital."}, {"brand": "Generic", "code": "LE-8H", "desc": "Lámpara de emergencia Opalux, autonomía de 8 horas."}, {"brand": "Generic", "code": "LE-O2", "desc": "Lámpara de emergencia LED."}, {"brand": "Generic", "code": "P-3P", "desc": "Peine trifásico, barra de conexión 3P."}, {"brand": "Generic", "code": "P-2P", "desc": "Peine monofásico, barra de conexión 2P."}]}]}];
+
+  const BRAND_COLORS = {
+    "KBA":"#1f6fb2",
+    "XACE":"#0891b2",
+    "Leviton":"#16a34a",
+    "Schneider":"#7c3aed",
+    "3M":"#dc2626",
+    "Bticino":"#ea580c",
+    "Menneques":"#334155",
+    "Indeco":"#be185d",
+    "Generic":"#64748b"
+  };
+
+  function escAttr(s){
+    return s.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+
+  function cardHTML(item){
+    const color = BRAND_COLORS[item.brand] || BRAND_COLORS.Generic;
+    const search = escAttr((item.code + " " + item.desc + " " + item.brand).toLowerCase());
+    return `
+      <div class="card" data-search="${search}">
+        <div class="card-top">
+          <span class="cod">${item.code}</span>
+          <span class="tag" style="background:${color}">${item.brand}</span>
+        </div>
+        <div class="desc">${item.desc}</div>
+      </div>`;
+  }
+
+  function subcatHTML(sc){
+    return `
+      <div class="subcat" data-subcat>
+        <div class="subcat-head">
+          <h3>${sc.name}</h3>
+          <span class="count">${sc.items.length} productos</span>
+        </div>
+        <div class="grid">
+          ${sc.items.map(cardHTML).join("")}
+        </div>
+      </div>`;
+  }
+
+  function groupHTML(g){
+    return `
+      <section class="group" id="${g.id}" data-group>
+        <div class="group-head">
+          <span class="group-num">${g.eyebrow}</span>
+          <div>
+            <h2>${g.title}</h2>
+            <p>${g.sub}</p>
+          </div>
+        </div>
+        ${g.subcats.map(subcatHTML).join("")}
+      </section>`;
+  }
+
+  function render(){
+    document.getElementById("catalog").innerHTML = GROUPS.map(groupHTML).join("");
+  }
+
+  render();
+
+  const searchInput = document.getElementById("search");
+  const resultNote = document.getElementById("resultNote");
+  const totalItems = GROUPS.reduce((n,g)=>n+g.subcats.reduce((m,s)=>m+s.items.length,0),0);
+
+  searchInput.addEventListener("input", (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    document.querySelectorAll(".card").forEach(card => {
+      const match = card.dataset.search.includes(q);
+      card.classList.toggle("hidden", q.length > 0 && !match);
+      if (!card.classList.contains("hidden")) visibleCount++;
+    });
+
+    document.querySelectorAll("[data-subcat]").forEach(sc => {
+      const visible = sc.querySelectorAll(".card:not(.hidden)").length;
+      sc.style.display = (visible === 0 && q.length > 0) ? "none" : "";
+    });
+
+    document.querySelectorAll("[data-group]").forEach(sec => {
+      const visible = sec.querySelectorAll(".card:not(.hidden)").length;
+      sec.style.display = (visible === 0 && q.length > 0) ? "none" : "";
+    });
+
+    resultNote.textContent = q.length > 0
+      ? `${visibleCount} de ${totalItems} productos coinciden con "${q}"`
+      : "";
+  });
+</script>
+
+</body>
+</html>
